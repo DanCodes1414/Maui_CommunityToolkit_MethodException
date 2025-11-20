@@ -1,0 +1,64 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="CommunityToolkitTest.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:CommunityToolkitTest.Views"
+    xmlns:maui="clr-namespace:Material.Components.Maui;assembly=Material.Components.Maui"
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    FlyoutBehavior="Disabled"
+>
+    <Shell.Resources>
+        <ResourceDictionary>
+            <Style TargetType="TabBar">
+                <Setter Property="Shell.TabBarBackgroundColor" Value="{StaticResource DarkGrey}" />
+                <Setter Property="Shell.UnselectedColor" Value="LightGray" />
+                <Setter Property="Shell.TabBarUnselectedColor" Value="LightGray" />
+                <Setter Property="Shell.TabBarTitleColor" Value="Red" />
+                <Setter Property="Shell.TabBarForegroundColor" Value="Red" />
+            </Style>
+
+            <Style TargetType="toolkit:AvatarView">
+                <Setter Property="BackgroundColor" Value="{StaticResource Gray600}" />
+                <Setter Property="TextColor" Value="White" />
+                <Setter Property="BorderWidth" Value="0" />
+            </Style>
+            
+            <Style TargetType="maui:Card">
+                <Setter Property="BackgroundColor" Value="{StaticResource DarkGrey}" />
+                <Setter Property="OutlineColor" Value="Red" />
+            </Style>
+            <Style TargetType="maui:ProgressIndicator">
+                <Setter Property="HeightRequest" Value="70" />
+                <Setter Property="WidthRequest" Value="70" />
+                <Setter Property="ActiveIndicatorColor" Value="Red" />
+                <Setter Property="BackgroundColor" Value="Black" />
+            </Style>
+            <Style TargetType="Editor">
+                <Setter Property="AutoSize" Value="TextChanges" />
+                <Setter Property="BackgroundColor" Value="{StaticResource DarkGrey}" />
+                <Setter Property="TextColor" Value="White" />
+                <Setter Property="PlaceholderColor" Value="White" />
+            </Style>
+            <Style TargetType="Picker">
+                <Setter Property="BackgroundColor" Value="{StaticResource DarkGrey}" />
+                <Setter Property="TextColor" Value="White" />
+                <Setter Property="TitleColor" Value="White" />
+            </Style>
+            <Style TargetType="DatePicker">
+                <Setter Property="TextColor" Value="White" />
+                <Setter Property="Visual" Value="Default" />
+                <Setter Property="BackgroundColor" Value="#303234" />
+            </Style>
+            <Style TargetType="TimePicker">
+                <Setter Property="TextColor" Value="White" />
+                <Setter Property="Visual" Value="Default" />
+                <Setter Property="BackgroundColor" Value="#303234" />
+            </Style>
+        </ResourceDictionary>
+    </Shell.Resources>
+
+    <TabBar>
+        <ShellContent Title="Home" Icon="icon_home" Route="HomePage" ContentTemplate="{DataTemplate views:HomePage}" />
+    </TabBar>
+</Shell>

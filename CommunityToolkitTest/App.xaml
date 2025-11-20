@@ -1,0 +1,20 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<Application
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:maui="clr-namespace:Material.Components.Maui.Styles;assembly=Material.Components.Maui"
+    x:Class="CommunityToolkitTest.App"
+>
+    <Application.Resources>
+        <ResourceDictionary>
+            <Color x:Key="Primary">#000000</Color>
+            <Color x:Key="Secondary">Red</Color>
+            <Color x:Key="DarkGrey">#303234</Color>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Resources/Styles/Colors.xaml" />
+                <ResourceDictionary Source="Resources/Styles/Styles.xaml" />
+                <maui:MaterialStyles />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

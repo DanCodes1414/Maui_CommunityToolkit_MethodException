@@ -1,0 +1,106 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net10.0-android</TargetFramework>
+        <OutputType>Exe</OutputType>
+        <RootNamespace>CommunityToolkitTest</RootNamespace>
+        <UseMaui>true</UseMaui>
+        <MauiVersion>10.0.10</MauiVersion>
+        <SingleProject>true</SingleProject>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <PublishTrimmed>true</PublishTrimmed>
+        <UseMauiEssentials>false</UseMauiEssentials>
+        <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+        <AcceptAndroidSDKLicenses>true</AcceptAndroidSDKLicenses>
+        <!-- <MauiEnableXamlCBindingWithSourceCompilation>true</MauiEnableXamlCBindingWithSourceCompilation> -->
+
+        <!-- Display name -->
+        <ApplicationTitle>Community Toolkit Test</ApplicationTitle>
+
+        <!-- App Identifier -->
+        <ApplicationId>com.companyname.communitytoolkittest</ApplicationId>
+
+        <!-- Versions -->
+        <ApplicationDisplayVersion>1.0.0</ApplicationDisplayVersion>
+        <ApplicationVersion>1.0.0</ApplicationVersion>
+
+        <SupportedOSPlatformVersion>24.0</SupportedOSPlatformVersion>
+
+        <LangVersion>12</LangVersion>
+    </PropertyGroup>
+
+    <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
+      <AndroidLinkMode>None</AndroidLinkMode>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <!-- App Icon -->
+        <MauiIcon Include="Resources\AppIcon\appicon.svg" Color="#000000">
+          <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </MauiIcon>
+
+        <!-- Images -->
+        <MauiImage Include="Resources\Images\*" />
+
+        <!-- Custom Fonts -->
+        <MauiFont Include="Resources\Fonts\*" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Duende.IdentityModel" Version="8.0.0-rc.1" />
+        <PackageReference Include="Microcharts.Maui" Version="1.0.1" />
+        <PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.0" />
+        <PackageReference Include="Microsoft.IdentityModel.Tokens" Version="8.14.0" />
+        <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+        <PackageReference Include="NodaTime" Version="3.2.2" />
+        <PackageReference Include="PINView.MAUI" Version="1.0.2" />
+        <PackageReference Include="Plugin.Firebase" Version="3.1.4" />
+        <PackageReference Include="Plugin.Firebase.Crashlytics" Version="3.1.1" />
+        <PackageReference Include="Plugin.InAppBilling" Version="9.1.0" />
+        <PackageReference Include="SkiaSharp" Version="3.119.1" />
+        <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.14.0" />
+        <PackageReference Include="UraniumUI.Material" Version="2.13.0" />
+        <PackageReference Include="Microsoft.Maui.Controls" Version="10.0.10" />
+        <PackageReference Include="Microsoft.Maui.Controls.Compatibility" Version="10.0.10" />
+        <PackageReference Include="Microsoft.Maui.Essentials" Version="10.0.10" />
+        <PackageReference Include="CommunityToolkit.Maui" Version="13.0.0" />
+        <PackageReference Include="Material.Components.Maui" Version="0.2.2-preview" />
+        <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
+        <PackageReference Include="Xamarin.GooglePlayServices.Base" Version="118.9.0" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <MauiXaml Update="Views\HomePage.xaml">
+        <SubType>Designer</SubType>
+      </MauiXaml>
+    </ItemGroup>
+
+    <ItemGroup>
+      <Compile Update="Platforms\Android\MainApplicatio.cs">
+        <ExcludeFromCurrentConfiguration>false</ExcludeFromCurrentConfiguration>
+      </Compile>
+    </ItemGroup>
+    <ItemGroup>
+      <Compile Update="Views\HomePage.xaml.cs">
+        <DependentUpon>HomePage.xaml</DependentUpon>
+        <SubType>Code</SubType>
+      </Compile>
+    </ItemGroup>
+
+    <ItemGroup>
+      <AndroidResource Update="Platforms\Android\Resources\values\attrs.xml">
+        <SubType>Designer</SubType>
+      </AndroidResource>
+      <AndroidResource Update="Platforms\Android\Resources\values\strings.xml">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </AndroidResource>
+    </ItemGroup>
+    <ItemGroup>
+      <None Update="Platforms\Android\Resources\values\colors.xml">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+    </ItemGroup>
+    <ItemGroup>
+      <Folder Include="Resources\Images\" />
+    </ItemGroup>
+</Project>
